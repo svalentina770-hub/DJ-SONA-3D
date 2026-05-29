@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>DJ Sona 3D</title>
+
+  <!-- AFRAME -->
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-particle-system-component@1.1.3/dist/aframe-particle-system-component.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<a-scene
+
+  background="color: #060612"
+
+  renderer="
+    antialias: false;
+    precision: mediump;
+    colorManagement: true;
+  "
+
+>
+
+  <!-- ========================= -->
+  <!-- ASSETS -->
+  <!-- ========================= -->
+
+  <a-assets>
+
+    <!-- MODELO -->
+    <a-asset-item
+      id="djModel"
+      src="DJ/source/dj_sona.glb">
+    </a-asset-item>
+
+    <!-- MUSICAS -->
+    <audio id="itsme" src="Music/itsme.mp3"></audio>
+    <audio id="jump" src="Music/jump.mp3"></audio>
+    <audio id="likejennie" src="Music/likejennie.mp3"></audio>
+    <audio id="micdrop" src="Music/micdrop.mp3"></audio>
+    <audio id="pinkyup" src="Music/pinkyup.mp3"></audio>
+
+  </a-assets>
+
+  <!-- ========================= -->
+  <!-- SKY -->
+  <!-- ========================= -->
+
+  <a-sky id="sky" color="#080814"></a-sky>
+
+<!-- ========================= -->
+<!-- PARTICULAS AMBIENTALES -->
+<!-- ========================= -->
+
+<a-entity id="particles">
+
+  <!-- IZQUIERDA -->
+
+  <a-sphere
+    position="-10 2 -12"
+    radius="0.03"
+    color="#ff00ff"
+    opacity="0.7"
+
+    animation="
+      property: position;
+      to: -10 4 -12;
+      dir: alternate;
+      loop: true;
+      dur: 5000;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="-8 5 -9"
+    radius="0.02"
+    color="#ff44cc"
+    opacity="0.6"
+
+    animation="
+      property: position;
+      to: -8 7 -9;
+      dir: alternate;
+      loop: true;
+      dur: 6000;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="-6 3 -11"
+    radius="0.025"
+    color="#ff77ff"
+    opacity="0.5"
+
+    animation="
+      property: position;
+      to: -6 5 -11;
+      dir: alternate;
+      loop: true;
+      dur: 4500;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <!-- CENTRO -->
+
+  <a-sphere
+    position="-3 5 -10"
+    radius="0.03"
+    color="#00ffff"
+    opacity="0.7"
+
+    animation="
+      property: position;
+      to: -3 7 -10;
+      dir: alternate;
+      loop: true;
+      dur: 5200;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="0 6 -14"
+    radius="0.04"
+    color="#ffffff"
+    opacity="0.5"
+
+    animation="
+      property: position;
+      to: 0 8 -14;
+      dir: alternate;
+      loop: true;
+      dur: 6500;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="2 4 -9"
+    radius="0.025"
+    color="#00ccff"
+    opacity="0.7"
+
+    animation="
+      property: position;
+      to: 2 6 -9;
+      dir: alternate;
+      loop: true;
+      dur: 4800;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <!-- DERECHA -->
+
+  <a-sphere
+    position="5 3 -11"
+    radius="0.03"
+    color="#00ff99"
+    opacity="0.6"
+
+    animation="
+      property: position;
+      to: 5 5 -11;
+      dir: alternate;
+      loop: true;
+      dur: 5400;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="8 6 -10"
+    radius="0.025"
+    color="#66ffcc"
+    opacity="0.6"
+
+    animation="
+      property: position;
+      to: 8 8 -10;
+      dir: alternate;
+      loop: true;
+      dur: 6200;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="10 4 -13"
+    radius="0.035"
+    color="#ffd700"
+    opacity="0.7"
+
+    animation="
+      property: position;
+      to: 10 6 -13;
+      dir: alternate;
+      loop: true;
+      dur: 5000;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <!-- EXTRA DEPTH -->
+
+  <a-sphere
+    position="-4 8 -18"
+    radius="0.02"
+    color="#ffffff"
+    opacity="0.4"
+
+    animation="
+      property: position;
+      to: -4 10 -18;
+      dir: alternate;
+      loop: true;
+      dur: 7000;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="4 9 -16"
+    radius="0.025"
+    color="#00ffff"
+    opacity="0.4"
+
+    animation="
+      property: position;
+      to: 4 11 -16;
+      dir: alternate;
+      loop: true;
+      dur: 7300;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+  <a-sphere
+    position="0 10 -20"
+    radius="0.03"
+    color="#ff00ff"
+    opacity="0.3"
+
+    animation="
+      property: position;
+      to: 0 12 -20;
+      dir: alternate;
+      loop: true;
+      dur: 8000;
+      easing: easeInOutSine;
+    ">
+  </a-sphere>
+
+</a-entity>
+  <!-- ========================= -->
+  <!-- LIGHTS -->
+  <!-- ========================= -->
+
+  <a-light
+    type="ambient"
+    intensity="0.5"
+    color="#ffffff">
+  </a-light>
+<!-- LUZ IZQUIERDA -->
+
+<a-light
+  id="leftLight"
+  type="point"
+  intensity="1.2"
+  color="#6666ff"
+  position="-8 4 -8">
+</a-light>
+
+<!-- LUZ DERECHA -->
+
+<a-light
+  id="rightLight"
+  type="point"
+  intensity="1.2"
+  color="#6666ff"
+  position="8 4 -8">
+</a-light>
+
+<!-- LUZ TRASERA -->
+
+<a-light
+  id="backLight"
+  type="point"
+  intensity="1.5"
+  color="#6666ff"
+  position="0 8 -18">
+</a-light>
+
+  <a-light
+    id="mainLight"
+    type="point"
+    intensity="4"
+    color="#ff00ff"
+    position="0 5 -4">
+  </a-light>
+
+  <!-- ========================= -->
+  <!-- FLOOR -->
+  <!-- ========================= -->
+
+  <a-circle
+    rotation="-90 0 0"
+    radius="20"
+    color="#111122">
+  </a-circle>
+
+  <!-- ========================= -->
+<!-- DJ MODEL -->
+<!-- ========================= -->
+
+<a-entity
+  id="dj"
+
+  gltf-model="#djModel"
+
+  position="0 1 -20"
+
+  scale="0.07 0.07 0.07"
+  rotation="45 0 0"
+  animation-mixer
+
+>
+</a-entity>
+
+ <!-- ========================= -->
+<!-- CAMERA -->
+<!-- ========================= -->
+
+<a-entity id="cameraRig" position="0 2 8">
+
+  <a-camera
+    fov="75">
+
+    <a-cursor
+      color="#ffffff"
+      raycaster="objects: .clickable">
+    </a-cursor>
+
+  </a-camera>
+
+</a-entity>
+  <!-- ========================= -->
+  <!-- VINYL 1 -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="vinyl-itsme"
+
+    class="clickable vinyl"
+
+    position="-5 2 -4"
+
+    radius="0.7"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #98ffcc;
+      emissiveIntensity: 1.2;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+    animation="
+      property: rotation;
+      to: 90 360 0;
+      loop: true;
+      dur: 12000;
+      easing: linear;
+    "
+
+  >
+  </a-cylinder>
+
+  <!-- ========================= -->
+  <!-- VINYL 2 -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="vinyl-jump"
+
+    class="clickable vinyl"
+
+    position="-2.5 3 -3"
+
+    radius="0.7"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #9d4dff;
+      emissiveIntensity: 1.2;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+    animation="
+      property: rotation;
+      to: 90 360 0;
+      loop: true;
+      dur: 12000;
+      easing: linear;
+    "
+
+  >
+  </a-cylinder>
+
+  <!-- ========================= -->
+  <!-- VINYL 3 -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="vinyl-likejennie"
+
+    class="clickable vinyl"
+
+    position="0 4 -2"
+
+    radius="0.7"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #ff2b2b;
+      emissiveIntensity: 1.2;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+    animation="
+      property: rotation;
+      to: 90 360 0;
+      loop: true;
+      dur: 12000;
+      easing: linear;
+    "
+
+  >
+  </a-cylinder>
+
+  <!-- ========================= -->
+  <!-- VINYL 4 -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="vinyl-micdrop"
+
+    class="clickable vinyl"
+
+    position="2.5 3 -3"
+
+    radius="0.7"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #2b7fff;
+      emissiveIntensity: 1.2;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+    animation="
+      property: rotation;
+      to: 90 360 0;
+      loop: true;
+      dur: 12000;
+      easing: linear;
+    "
+
+  >
+  </a-cylinder>
+
+  <!-- ========================= -->
+  <!-- VINYL 5 -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="vinyl-pinkyup"
+
+    class="clickable vinyl"
+
+    position="5 2 -4"
+
+    radius="0.7"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #ff00aa;
+      emissiveIntensity: 1.2;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+    animation="
+      property: rotation;
+      to: 90 360 0;
+      loop: true;
+      dur: 12000;
+      easing: linear;
+    "
+
+  >
+  </a-cylinder>
+
+  <!-- ========================= -->
+  <!-- STOP BUTTON -->
+  <!-- ========================= -->
+
+  <a-cylinder
+
+    id="stopButton"
+
+    class="clickable"
+
+    position="0 0.8 -2.5"
+
+    radius="0.5"
+
+    height="0.05"
+
+    rotation="90 0 0"
+
+    color="#111"
+
+    material="
+      emissive: #ffffff;
+      emissiveIntensity: 1;
+      metalness: 0.2;
+      roughness: 0.6;
+    "
+
+  >
+  </a-cylinder>
+
+  <a-text
+    value="STOP"
+    position="0 -0.1 -2.5"
+    align="center"
+    color="#ffffff"
+    scale="1.2 1.2 1.2">
+  </a-text>
+
+</a-scene>
+
+<script>
+
+  const songs = {
+
+    'vinyl-itsme': document.querySelector('#itsme'),
+    'vinyl-jump': document.querySelector('#jump'),
+    'vinyl-likejennie': document.querySelector('#likejennie'),
+    'vinyl-micdrop': document.querySelector('#micdrop'),
+    'vinyl-pinkyup': document.querySelector('#pinkyup')
+
+  }
+
+  const themes = {
+
+    'vinyl-itsme': {
+      color: '#98ffcc',
+      sky: '#040b08'
+    },
+
+    'vinyl-jump': {
+      color: '#9d4dff',
+      sky: '#090511'
+    },
+
+    'vinyl-likejennie': {
+      color: '#ff2b2b',
+      sky: '#120505'
+    },
+
+    'vinyl-micdrop': {
+      color: '#2b7fff',
+      sky: '#040812'
+    },
+
+    'vinyl-pinkyup': {
+      color: '#ff00aa',
+      sky: '#10050d'
+    }
+
+  }
+
+  function stopAllSongs(){
+
+    Object.values(songs).forEach(song => {
+
+      song.pause()
+      song.currentTime = 0
+
+    })
+
+  }
+
+  const vinyls = document.querySelectorAll('.vinyl')
+
+  vinyls.forEach(vinyl => {
+
+    vinyl.addEventListener('mouseenter', () => {
+
+      gsap.to(vinyl.object3D.scale, {
+
+        x: 1.15,
+        y: 1.15,
+        z: 1.15,
+        duration: 0.3
+
+      })
+
+    })
+
+    vinyl.addEventListener('mouseleave', () => {
+
+      gsap.to(vinyl.object3D.scale, {
+
+        x: 1,
+        y: 1,
+        z: 1,
+        duration: 0.3
+
+      })
+
+    })
+
+    vinyl.addEventListener('click', () => {
+
+      stopAllSongs()
+
+      const song = songs[vinyl.id]
+
+      if(song){
+
+        song.play()
+
+      }
+
+      const theme = themes[vinyl.id]
+
+      document
+        .querySelector('#sky')
+        .setAttribute('color', theme.sky)
+
+      document
+        .querySelector('#mainLight')
+        .setAttribute('color', theme.color)
+
+      gsap.to(vinyl.object3D.rotation, {
+
+        z: 0.3,
+        duration: 0.1,
+        repeat: 3,
+        yoyo: true
+
+      })
+
+    })
+
+  })
+
+  // STOP BUTTON
+
+  const stopButton = document.querySelector('#stopButton')
+
+  stopButton.addEventListener('click', () => {
+
+    stopAllSongs()
+
+    document
+      .querySelector('#sky')
+      .setAttribute('color', '#080814')
+
+    document
+      .querySelector('#mainLight')
+      .setAttribute('color', '#ffffff')
+
+  })
+
+  // CAMERA MOVEMENT
+
+  const rig = document.querySelector('#cameraRig')
+
+  window.addEventListener('mousemove', e => {
+
+    const x = (e.clientX / window.innerWidth - 0.5)
+    const y = (e.clientY / window.innerHeight - 0.5)
+
+    gsap.to(rig.object3D.rotation, {
+
+      y: x * 0.15,
+      x: -y * 0.05,
+      duration: 1
+
+    })
+
+  })
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+a-scene{
+  width:100vw;
+  height:100vh;
+}
+
+canvas{
+  outline:none;
+}
+
+.a-enter-vr-button{
+  display:none;
+}
+
+.vinyl{
+  transition:
+    transform .3s ease,
+    filter .3s ease;
+}
+
+.vinyl:hover{
+  filter:drop-shadow(
+    0 0 10px rgba(255,255,255,.4)
+  );
+}
+
+.a-canvas{
+  image-rendering:auto;
+  will-change:transform;
+}
+
+a-cursor{
+  transition:all .2s ease;
+}
